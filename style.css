@@ -1,0 +1,174 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  background: aliceblue;
+  color: black;
+  place-items: center;
+}
+
+.profile-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  border: 2px solid black;
+  width: 100%;
+  max-width: 720px;
+  border-radius: 24px;
+  padding: 36px;
+  background: #fff;
+  color: black;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: bolder;
+}
+
+.field input {
+  width: 100%;
+  border: 1.5px solid black;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: #fff;
+  font-size: 16px;
+  color: black;
+}
+
+.field input:focus-visible,
+.toggle-password:focus-visible,
+.submit-btn:focus-visible {
+  outline: 3px solid blue;
+  outline-offset: 2px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: red;
+  color: red;
+}
+
+.error-message {
+  border-color: red;
+  color: red;
+  font-size: 0.85rem;
+}
+
+.password-wrapper {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: black;
+  cursor: pointer;
+}
+
+.submit-btn {
+  padding: 14px 20px;
+  background: black;
+  color: white;
+  font-weight: bolder;
+  font-size: 16px;
+  border-radius: 16px;
+}
+
+.completeness {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.progress-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(#111111 0% 65%, #d1d5db 65% 100%);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+.progress-value {
+  position: relative;
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.completeness h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.checklist {
+  width: 100%;
+  list-style: none;
+  background: #ececec;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.checklist .completed {
+  text-decoration: line-through;
+  color: #52525b; /* Passes WCAG AA on #ececec */
+}
+
+.sr-only {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+}
